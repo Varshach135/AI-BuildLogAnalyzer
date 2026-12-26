@@ -1,210 +1,231 @@
-# 🚀 AI BuildLogAnalyzer
-### Intelligent Build Log Analysis for Automotive Software Development
+# AI BuildLogAnalyzer
 
-## 📌 Overview
+**Build-log analysis and troubleshooting for software engineering workflows**
 
-**AI BuildLogAnalyzer** is an AI-powered web application designed to simplify build log analysis, error detection, and troubleshooting for software developers, particularly in the automotive embedded software domain.
+AI BuildLogAnalyzer is a web application for uploading, inspecting, and classifying software build logs. It combines a **React + TypeScript** user interface with a **Python + FastAPI** backend to help developers investigate build failures across CMake, Conan, Ninja, compiler, and linker workflows.
 
-Modern software development involves complex build environments using tools such as CMake, Conan, compilers, linkers, and CI/CD pipelines. Analyzing lengthy build logs and identifying the root causes of failures can be time-consuming.
+> **Project status:** Working prototype under active development. Log-upload and analysis workflows have been tested with synthetic logs. Advanced LLM, RAG, Agentic AI, and direct Azure DevOps integrations are planned enhancements, not claimed as completed features.
 
-AI BuildLogAnalyzer aims to make this process easier by providing a centralized platform for identifying build errors, understanding potential root causes, and exploring troubleshooting recommendations.
+## Features
 
-## 🎯 Project Objectives
+- Upload and analyze `.log` and `.txt` build output.
+- Detect common build errors and warnings.
+- Classify CMake, Conan, Ninja, compiler, and linker messages.
+- Display analysis results in a React dashboard.
+- Use a Python FastAPI service for backend log processing.
+- Test the backend independently using FastAPI's interactive API documentation.
 
-- Simplify the analysis of complex software build logs.
-- Reduce manual effort in identifying build failures.
-- Categorize errors and warnings for easier debugging.
-- Provide AI-assisted troubleshooting insights.
-- Improve developer productivity during software integration.
-- Explore practical applications of AI in automotive software engineering.
+Detection is pattern-based and may identify multiple messages arising from the same underlying failure. Results should be reviewed before treating them as confirmed root causes.
 
-## ✨ Key Features
+## Architecture at a Glance
 
-### 📂 Build Log Upload
-- Upload build logs in `.txt` and `.log` formats.
-- Process build output for error identification.
-- Review relevant error and warning messages.
+![AI BuildLogAnalyzer Architecture: upload, React dashboard, FastAPI, detectors, JSON results, charts](./Architecture.png)
 
-### 🔍 Error Detection & Classification
-- Identify errors and warnings from build logs.
-- Classify common build failures, including:
-  - CMake configuration errors
-  - Conan dependency issues
-  - Compiler errors
-  - Linker errors
-  - Test execution failures
-  - CI/CD pipeline errors
+The diagram illustrates the intended local frontend-to-backend flow. Verify the browser Network tab to confirm your current frontend actually calls FastAPI.
 
-### 🤖 AI-Assisted Troubleshooting
-- Explain complex build errors in understandable language.
-- Suggest potential root causes.
-- Provide troubleshooting recommendations.
-- Help developers investigate failures more efficiently.
+## Analysis Workflow
 
-### 📊 Interactive Dashboard
-- Visualize build analysis results.
-- Display error and warning summaries.
-- Explore different build failure categories.
-- Present analysis information through interactive charts.
-
-### 📋 Build Analysis Reports
-- Review identified issues.
-- Examine troubleshooting suggestions.
-- Summarize build analysis results.
-
-## 🛠️ Technology Stack
-
-| Technology | Purpose |
-|------------|---------|
-| Bolt.new | AI-assisted application development |
-| React 18 | Frontend development |
-| TypeScript 5 | Type-safe application logic |
-| Vite 7 | Development server and build tool |
-| Tailwind CSS 3 | Responsive UI design |
-| Supabase JavaScript SDK | Backend service integration |
-| Recharts | Interactive charts and data visualization |
-| Lucide React | Icons and UI components |
-| ESLint | Code quality and static analysis |
-
-## ⚙️ Application Workflow
-
-1. **Upload Build Log**
-   - Select a build log file for analysis.
-
-2. **Analyze Build Output**
-   - Process the log to identify errors and warnings.
-
-3. **Classify Issues**
-   - Categorize detected errors based on their source.
-
-4. **Generate Troubleshooting Insights**
-   - Provide possible explanations and recommended debugging steps.
-
-5. **Review Results**
-   - Explore analysis results through the application dashboard.
-
-## 💡 Example Use Case
-
-### Input: CMake Dependency Error
-
-```text
-CMake Error:
-Could not find a package configuration file
-provided by "SomeLibrary".
+```mermaid
+flowchart TD
+    A[Select .log or .txt file] --> B[Upload in React dashboard]
+    B --> C[FastAPI endpoint]
+    C --> D[Python error detectors]
+    D --> E{Detected issues?}
+    E -->|Yes| F[Categorize errors and warnings]
+    E -->|No| G[Report no detected issues]
+    F --> H[Return JSON response]
+    G --> H
+    H --> I[Display dashboard results]
 ```
 
-### Example Analysis
+## Technology Stack
 
-**Error Category:** CMake Dependency Error
+| Layer | Technologies |
+| --- | --- |
+| Frontend | React, TypeScript, Vite, Tailwind CSS |
+| Charts and UI | Recharts, Lucide React |
+| Backend | Python, FastAPI, Uvicorn |
+| Log detection | Python parsing and error-detection rules |
+| Development | Bolt.new, Git, GitHub |
 
-**Possible Root Causes:**
-- Missing dependency installation
-- Incorrect CMake configuration paths
-- Missing package configuration files
-- Incorrect Conan dependency configuration
+The repository may also include Supabase dependencies; their presence alone does not establish an active database integration.
 
-**Suggested Troubleshooting Steps:**
-1. Verify that the required dependency is installed.
-2. Check `CMAKE_PREFIX_PATH`.
-3. Validate Conan-generated configuration files.
-4. Reconfigure the CMake project.
-5. Rebuild the application.
+## Project Structure
 
-## 🚗 Automotive Software Engineering Applications
+```text
+AI-BuildLogAnalyzer/
+├── backend/
+│   └── app/
+│       ├── __init__.py
+│       ├── main.py
+│       └── detectors.py
+├── src/
+├── package.json
+└── README.md
+```
 
-AI BuildLogAnalyzer is designed around common challenges in automotive software development, including:
+Other configuration files may be present depending on the current branch.
 
-- Automotive embedded software integration
-- AUTOSAR-based development environments
-- CMake and Conan build workflows
-- Continuous Integration and Continuous Deployment (CI/CD)
-- Azure DevOps pipeline troubleshooting
-- Software build and integration testing
-
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 
-Ensure the following tools are installed:
-
-- Node.js compatible with Vite 7
-- npm
 - Git
+- Node.js and npm compatible with the project's Vite version
+- Python 3.10 or newer (subject to the backend's dependencies)
 
-### Installation
-
-**1. Clone the repository**
-
-```bash
-git clone <your-repository-url>
-```
-
-**2. Navigate to the project directory**
+### 1. Clone the repository
 
 ```bash
+git clone https://github.com/Varshach135/AI-BuildLogAnalyzer.git
 cd AI-BuildLogAnalyzer
 ```
 
-**3. Install dependencies**
+If your Python backend is only on the `feature/buildlog-enhancements` branch, switch to that branch first:
+
+```bash
+git fetch origin
+git switch feature/buildlog-enhancements
+```
+
+### 2. Start the Python backend
+
+Open a terminal in the repository:
+
+```bash
+cd backend
+python -m venv .venv
+```
+
+Activate the virtual environment:
+
+**Windows PowerShell**
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+**macOS/Linux**
+
+```bash
+source .venv/bin/activate
+```
+
+If `backend/requirements.txt` exists:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+Otherwise, for the basic FastAPI upload service:
+
+```bash
+python -m pip install fastapi uvicorn python-multipart
+```
+
+Run from the **backend** directory:
+
+```bash
+python -m uvicorn app.main:app --reload
+```
+
+The backend should be available at `http://127.0.0.1:8000`.
+
+Open **http://127.0.0.1:8000/docs** to inspect and test the actual API endpoints. A `404` response at `/` does not necessarily mean the API failed to start.
+
+### 3. Start the React frontend
+
+Open a **second terminal** in the repository root:
 
 ```bash
 npm install
-```
-
-**4. Start the development server**
-
-```bash
 npm run dev
 ```
 
-**5. Open the application**
+Open the local URL displayed by Vite, commonly **http://localhost:5173**.
 
-Open the local URL displayed in your terminal.
+### 4. Configure frontend-to-backend communication
 
-### Available Commands
+If the frontend is implemented to use `VITE_API_BASE_URL`, create a `.env.local` file in the repository root:
 
-| Command | Description |
-|---------|-------------|
-| `npm run dev` | Start the development server |
-| `npm run build` | Generate a production build |
-| `npm run preview` | Preview the production build |
-| `npm run lint` | Run ESLint checks |
-| `npm run typecheck` | Validate TypeScript types |
+```env
+VITE_API_BASE_URL=http://127.0.0.1:8000
+```
 
-## 🔮 Future Enhancements
+Restart Vite after changing environment variables. This variable works only if the frontend API client actually reads it. The backend must allow the frontend origin through its CORS configuration.
 
-- 🔗 Direct Azure DevOps pipeline integration
-- 📈 Historical build failure tracking
-- 🧠 Advanced AI-based root cause analysis
-- 🧪 Automated test report analysis
-- 📊 Build performance monitoring
-- 📥 Exportable analysis reports
-- 🔔 Notifications for recurring build failures
-- 🔍 Intelligent error pattern recognition
+## Testing
 
-## 🔐 Security Considerations
+### Backend test using Swagger UI
 
-- Use synthetic or authorized build logs for testing.
-- Avoid uploading confidential source code or customer-specific information.
-- Store API credentials securely using environment variables or backend secrets.
-- Review AI-generated recommendations before applying changes.
+1. Keep the Python backend running.
+2. Open `http://127.0.0.1:8000/docs`.
+3. Expand the file-upload/analysis endpoint defined in `backend/app/main.py`.
+4. Select **Try it out**.
+5. Upload a `.log` file and select **Execute**.
+6. Check the HTTP status and JSON response.
 
-## 🌟 Project Motivation
+The endpoint name and JSON schema depend on the current implementation. Do not assume the route is `/api/analyze` without checking `main.py` or Swagger UI.
 
-Working in automotive software development inspired me to explore how artificial intelligence can simplify everyday engineering challenges.
+### Frontend test
 
-Build failures are a common part of software integration, and analyzing complex build logs often requires significant manual investigation.
+1. Keep both backend and frontend terminals running.
+2. Open the Vite URL in your browser.
+3. Upload a synthetic failure log and run the analysis.
+4. Check that relevant error categories appear.
+5. Upload a successful-build log and confirm that no failures are reported.
+6. Open browser Developer Tools → **Network** → **Fetch/XHR** and confirm the frontend makes a request to the FastAPI backend.
 
-Through **AI BuildLogAnalyzer**, I wanted to explore how AI-assisted tools could simplify debugging, improve error understanding, and support more efficient software development workflows.
+If no request reaches port `8000`, the frontend may still be using local parsing and requires API wiring.
 
-This project reflects my interest in combining **automotive software engineering, build automation, CI/CD, and artificial intelligence** to develop practical solutions for real-world engineering problems.
+### Example synthetic failure log
 
-## 👩‍💻 Developed By
+```text
+CMake Error at CMakeLists.txt:37 (find_package):
+  Could not find a package configuration file provided by "ExampleLibrary".
+ERROR: Conan dependency resolution failed
+src/main.cpp:18:10: fatal error: missing_header.hpp: No such file or directory
+/usr/bin/ld: undefined reference to `initialize_app()`
+ninja: build stopped: subcommand failed.
+```
 
-**Varsha Ch**
+Expected classifications include CMake, Conan, compiler, linker, and Ninja messages. Exact counts depend on grouping and detection rules.
 
-Automotive Software Engineering | AI Enthusiast | CI/CD | Build Automation
+## Troubleshooting
 
----
+| Symptom | Check |
+| --- | --- |
+| Browser refuses `127.0.0.1:8000` | Start Uvicorn and leave its terminal running. |
+| `/` returns 404 | Open `/docs`; a root route may not be defined. |
+| `Could not import module app.main` | Run Uvicorn from the `backend` directory. |
+| `No module named fastapi` | Install the backend Python dependencies. |
+| Upload returns HTTP 422 | Confirm the form field matches the API parameter. |
+| Frontend cannot call backend | Check API URL, CORS, network request, and server logs. |
+| Results do not change between files | Verify the frontend is not showing mock or cached data. |
 
-⭐ If you find this project interesting, feel free to explore the repository!
+## Planned Enhancements
+
+- LLM-assisted explanations and troubleshooting recommendations.
+- RAG retrieval of historical build failures and verified resolutions.
+- Agentic AI investigation with read-only diagnostic tools.
+- Azure DevOps pipeline log retrieval through REST APIs.
+- n8n notifications for failed builds.
+- Historical trends, exportable reports, and automated regression tests.
+
+## Security and Limitations
+
+- Use synthetic, sanitized, or authorized logs for testing.
+- Do not upload confidential customer build logs or secrets to public services.
+- Keep API credentials in backend-managed secrets, never frontend code.
+- Validate file type and size; handle malformed or oversized uploads safely.
+- Treat generated troubleshooting suggestions as hypotheses until verified.
+- Python running on your computer is **not** automatically deployed when you publish the Bolt frontend. A public deployment needs a separately hosted backend or another supported server-side implementation.
+
+## Developer
+
+**Varsha Chiluka**  
+Software Integration | Azure DevOps & CI/CD Automation | AI Application Development
+
+## Repository
+
+[GitHub: Varshach135/AI-BuildLogAnalyzer](https://github.com/Varshach135/AI-BuildLogAnalyzer)
