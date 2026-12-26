@@ -19,11 +19,9 @@ Detection is pattern-based and may identify multiple messages arising from the s
 
 ## Architecture at a Glance
 
-![AI BuildLogAnalyzer architecture: upload, React dashboard, FastAPI, detectors, JSON results, charts](./architecture.png)
+![AI BuildLogAnalyzer Architecture: upload, React dashboard, FastAPI, detectors, JSON results, charts](./Architecture.png)
 
 The diagram illustrates the intended local frontend-to-backend flow. Verify the browser Network tab to confirm your current frontend actually calls FastAPI.
-
-**Visual in this file was generated with Microsoft Copilot.**
 
 ## Analysis Workflow
 
